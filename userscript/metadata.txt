@@ -1,0 +1,25 @@
+// ==UserScript==
+// @name         自由文本助手 - AI 处理版
+// @namespace    http://tampermonkey.net/
+// @version      2.2.0
+// @description  悬浮富文本编辑器，支持 AI 润色、扩写和摘要
+// @description:en  Floating rich-text editor with AI polishing, expansion and summaries
+// @author       吴江市场监管青年队
+// @match        *://*/*
+// @noframes
+// @run-at       document-idle
+// @sandbox      DOM
+// @grant        GM_info
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_addValueChangeListener
+// @grant        GM_registerMenuCommand
+// @grant        GM.getTab
+// @grant        GM.saveTab
+// @grant        GM.setClipboard
+// @grant        GM_xmlhttpRequest
+// @connect      api.deepseek.com
+// @connect      dashscope.aliyuncs.com
+// @connect      localhost
+// @connect      127.0.0.1
+// ==/UserScript==
