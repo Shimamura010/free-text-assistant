@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Text Assistant Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="i18n.js" defer></script>
+  <script src="ai-service.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main class="settings">
+    <header class="page-header">
+      <img class="app-icon" src="icons/48.png" width="44" height="44" alt="">
+      <div>
+        <p class="app-name" data-i18n="options.appName">Free Text Assistant</p>
+        <h1 data-i18n="options.title">Settings</h1>
+      </div>
+    </header>
+
+    <section class="settings-card" aria-labelledby="interface-heading">
+      <h2 id="interface-heading" data-i18n="options.appearance">Interface</h2>
+      <div class="preference preference-select">
+        <div>
+          <label for="language" data-i18n="options.language">Language</label>
+          <p id="language-hint" class="hint" data-i18n="options.languageHint">Applies to the editor and this page.</p>
+        </div>
+        <select id="language" aria-describedby="language-hint" disabled>
+          <option value="auto" data-i18n="options.auto">Follow browser</option>
+          <option value="zh">简体中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="preference preference-select">
+        <label for="copy-format" data-i18n="options.copyFormat">Line breaks when copying all text</label>
+        <select id="copy-format" disabled>
+          <option value="plain" data-i18n="options.copyPlain">Regular line break</option>
+          <option value="escaped" data-i18n="options.copyEscaped">\n</option>
+          <option value="html" data-i18n="options.copyHtml">&lt;br&gt;</option>
+        </select>
+      </div>
+      <div class="preference">
+        <div>
+          <label for="edge-docking" data-i18n="options.edgeDocking">Allow the window to collapse at the edge</label>
+          <p id="edge-docking-hint" class="hint" data-i18n="options.edgeDockingHint">Drag the editor to either side of the page to collapse it.</p>
+        </div>
+        <input id="edge-docking" class="switch" type="checkbox" role="switch" aria-describedby="edge-docking-hint" disabled>
+      </div>
+      <div class="preference preference-shortcut">
+        <div>
+          <h3 data-i18n="options.shortcut">Editor shortcut</h3>
+          <p id="shortcut-hint" class="hint" data-i18n="options.shortcutHint">Change the shortcut in your browser’s extension settings.</p>
+        </div>
+        <button id="shortcut-settings" type="button" class="secondary" aria-describedby="shortcut-hint"
+          data-i18n="options.openShortcuts">Open shortcut settings</button>
+      </div>
+      <p id="preferences-status" class="status" role="status"></p>
+    </section>
+
+    <section class="settings-card" aria-labelledby="ai-heading">
+      <h2 id="ai-heading" data-i18n="options.ai">AI provider</h2>
+      <p class="hint section-intro" data-i18n="options.aiHint">AI actions send your text to the selected provider. Connection tests send a short sample.</p>
+
+      <form id="provider-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="provider" data-i18n="options.provider">Provider</label>
+          <select id="provider" aria-describedby="active-provider" disabled>
+            <option value="deepseek">DeepSeek</option>
+            <option value="qwen" data-i18n="options.qwen">Qwen (China, Beijing)</option>
+            <option value="custom" data-i18n="options.custom">Custom (OpenAI compatible)</option>
+          </select>
+          <p id="active-provider" class="hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="base-url" data-i18n="options.baseUrl">Base URL</label>
+          <input id="base-url" type="url" inputmode="url" spellcheck="false" autocapitalize="none" maxlength="2048"
+            aria-describedby="base-url-hint" placeholder="https://api.example.com/v1" required disabled>
+          <p id="base-url-hint" class="hint" data-i18n="options.baseUrlHint">Use HTTPS, or HTTP for localhost and 127.0.0.1.</p>
+        </div>
+
+        <div class="field">
+          <label for="model" data-i18n="options.model">Model ID</label>
+          <input id="model" type="text" spellcheck="false" autocapitalize="none" maxlength="160" required disabled>
+        </div>
+
+        <div class="field credentials">
+          <div>
+            <label for="auth-mode" data-i18n="options.authMode">Key source</label>
+            <select id="auth-mode" disabled>
+              <option value="manual" data-i18n="options.manual">Manual entry</option>
+              <option value="environment" data-i18n="options.environment">Windows environment variable</option>
+            </select>
+          </div>
+          <div id="scope-field" hidden>
+            <label for="env-scope" data-i18n="options.scope">Variable scope</label>
+            <select id="env-scope" disabled>
+              <option value="auto" data-i18n="options.scopeAuto">User, then system</option>
+              <option value="user" data-i18n="options.scopeUser">Current user only</option>
+              <option value="system" data-i18n="options.scopeSystem">System only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="manual-field">
+          <label for="api-key" data-i18n="options.key">API key</label>
+          <input id="api-key" type="password" autocomplete="new-password" spellcheck="false"
+            autocapitalize="none" maxlength="4096" aria-describedby="key-hint" disabled>
+          <div class="key-details">
+            <p id="key-hint" class="hint"></p>
+            <button id="clear-key" class="link-button" type="button" data-i18n="options.clearKey" disabled>Clear saved key</button>
+          </div>
+        </div>
+
+        <div class="field" id="environment-field" hidden>
+          <p id="environment-hint" class="hint"></p>
+          <label for="pair-code" data-i18n="options.pairCode">Helper pairing code</label>
+          <input id="pair-code" type="password" autocomplete="new-password" autocapitalize="none"
+            spellcheck="false" aria-describedby="environment-hint pairing-hint" disabled>
+          <div class="key-details">
+            <p id="pairing-hint" class="hint"></p>
+            <button id="unpair" class="link-button" type="button" data-i18n="options.unpair" disabled hidden>Unpair</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="save" class="primary" type="submit" data-i18n="options.save" disabled>Save settings</button>
+          <button id="test" class="secondary" type="button" data-i18n="options.test" disabled>Test connection</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

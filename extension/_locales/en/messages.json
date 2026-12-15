@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Free Text Assistant"
+  },
+  "extDescription": {
+    "message": "A floating rich-text editor with local drafts and optional AI writing tools."
+  },
+  "toggle": {
+    "message": "Show or hide the editor"
+  },
+  "unavailable": {
+    "message": "Open a regular web page to use the editor."
+  }
+}

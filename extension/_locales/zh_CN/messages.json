@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "自由文本助手"
+  },
+  "extDescription": {
+    "message": "网页悬浮富文本编辑器，支持本地草稿与可选的 AI 写作工具。"
+  },
+  "toggle": {
+    "message": "显示或收起编辑器"
+  },
+  "unavailable": {
+    "message": "请在普通网页中打开编辑器。"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "deepseek": {
+    "variable": "DEEPSEEK_API_KEY"
+  },
+  "qwen": {
+    "variable": "DASHSCOPE_API_KEY"
+  },
+  "custom": {
+    "baseUrl": "https://api.example.com/v1",
+    "variable": "CUSTOM_API_KEY"
+  }
+}
